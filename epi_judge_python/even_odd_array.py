@@ -8,8 +8,13 @@ from test_framework.test_utils import enable_executor_hook
 
 
 def even_odd(A: List[int]) -> None:
-    # TODO - you fill in here.
-    return
+    nextEven, nextOdd = 0, len(A) - 1
+    while nextEven < nextOdd:
+        if A[nextEven] % 2 == 0:
+            nextEven += 1
+        else:
+            A[nextEven], A[nextOdd] = A[nextOdd], A[nextEven]
+            nextOdd -= 1
 
 
 @enable_executor_hook
