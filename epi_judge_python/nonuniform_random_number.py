@@ -1,5 +1,5 @@
-import collections
-import functools
+import collections, itertools, random
+import functools, bisect
 import math
 from typing import List
 
@@ -10,9 +10,10 @@ from test_framework.test_utils import enable_executor_hook
 
 def nonuniform_random_number_generation(values: List[int],
                                         probabilities: List[float]) -> int:
-    # TODO - you fill in here.
-    return 0
+    prefix_sum_probs = list(itertools.accumulate(probabilities))
+    interval_idx = bisect.bisect(prefix_sum_probs, random.random())
 
+    return values[interval_idx]
 
 @enable_executor_hook
 def nonuniform_random_number_generation_wrapper(executor, values,
