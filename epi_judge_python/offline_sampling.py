@@ -1,4 +1,4 @@
-import functools
+import functools, random
 from typing import List
 
 from test_framework import generic_test
@@ -9,8 +9,9 @@ from test_framework.test_utils import enable_executor_hook
 
 
 def random_sampling(k: int, A: List[int]) -> None:
-    # TODO - you fill in here.
-    return
+    for i in range(k):
+        r = random.randint(i, len(A) - 1)
+        A[i], A[r] = A[r], A[i]
 
 
 @enable_executor_hook
